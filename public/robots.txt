@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI Agents & LLM Crawlers
+# Structured index: https://waisimon.com/llms.txt
+# Full context:     https://waisimon.com/llms-full.txt
+Sitemap: https://waisimon.com/rss.xml

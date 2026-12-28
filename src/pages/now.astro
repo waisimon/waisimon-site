@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NOW_DATA, SITE } from '../data/profile';
+---
+
+<BaseLayout
+  title={`Now — ${SITE.handle}`}
+  description="What Waisimon is focused on right now."
+>
+  <p class="faint" style="margin-bottom: 8px;">Last updated: {NOW_DATA.period}</p>
+  <h1>Now</h1>
+  <p class="muted">
+    參考 <a href="https://nownownow.com" rel="noopener noreferrer" target="_blank">/now</a> 頁慣例，記錄我當下正在專注的事，方便朋友與潛在合作者快速了解我的近況。
+  </p>
+
+  <h2>當下核心焦點</h2>
+  <ul class="clean-list">
+    {NOW_DATA.focus.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2>近期在探索的題目</h2>
+  <ul class="clean-list">
+    {NOW_DATA.exploring.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2>想聊聊？</h2>
+  <p>
+    如果你對以上任何一項有共鳴，歡迎寫信到 <a href={`mailto:${SITE.email}`}>{SITE.email}</a> 或在 X 上找 <a href={SITE.xUrl} rel="noopener noreferrer" target="_blank">{SITE.xHandle}</a>。
+  </p>
+</BaseLayout>

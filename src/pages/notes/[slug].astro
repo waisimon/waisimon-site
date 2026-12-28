@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout
+  title={`${note.data.title} — ${SITE.handle}`}
+  description={note.data.description}
+>
+  <article class="prose">
+    <p class="faint" style="margin-bottom: 10px;">
+      <a href="/notes">← 所有筆記</a> · {note.data.pubDate.toISOString().slice(0, 10)}
+    </p>
+    <h1>{note.data.title}</h1>
+    <p class="muted" style="font-size: 1.02rem; margin-bottom: 24px;">{note.data.description}</p>
+    <Content />
+  </article>
+
+  <div class="card" style="margin-top: 40px;">
+    <p style="margin-bottom: 6px;"><strong>對這篇筆記有共鳴或不同看法？</strong></p>
+    <p class="muted" style="margin-bottom: 0;">
+      歡迎寫信到 <a href={`mailto:${SITE.email}`}>{SITE.email}</a> 或在 X 上找 <a href={SITE.xUrl} rel="noopener noreferrer" target="_blank">{SITE.xHandle}</a> 交流。
+    </p>
+  </div>
+</BaseLayout>

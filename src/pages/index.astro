@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MANIFESTO, SITE } from '../data/profile';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="hero">
+    <p class="faint" style="margin-bottom: 10px;">
+      Personal Manifesto · Hong Kong · Open to Like-Minded Collaborators
+    </p>
+    <h1>Waisimon</h1>
+    <p style="font-size: 1.08rem; margin-bottom: 10px;">{MANIFESTO.heroLead}</p>
+    <p class="muted" style="font-size: 0.94rem;">{MANIFESTO.heroEn}</p>
+  </section>
+
+  <section id="who">
+    <h2>1. 我是誰</h2>
+    {MANIFESTO.whoIAm.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section id="building">
+    <h2>2. 我在做什麼</h2>
+    {MANIFESTO.whatImBuilding.map((item) => (
+      <div class="card">
+        <h3>{item.title}</h3>
+        <p class="muted" style="margin-bottom: 0;">{item.desc}</p>
+      </div>
+    ))}
+    <p class="faint" style="margin-top: 8px;">
+      更多細節請見 <a href="/projects">Projects</a> 與 <a href="/now">Now（近況）</a>。
+    </p>
+  </section>
+
+  <section id="vision">
+    <h2>3. 我的願景是什麼</h2>
+    {MANIFESTO.vision.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section id="buying">
+    <h2>4. 我願意買什麼（尋找同頻合作者）</h2>
+    <p class="muted">
+      這個網站最重要的目的，是連結同頻的合作者與長期夥伴。如果你符合以下特質，我非常樂意投入時間、資源甚至共同合作：
+    </p>
+    <ul class="clean-list">
+      {MANIFESTO.buying.map((item) => (
+        <li>
+          <strong>{item.role}</strong>：{item.detail}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="selling">
+    <h2>5. 我願意賣什麼（我能帶來的價值）</h2>
+    {MANIFESTO.selling.map((item) => (
+      <div class="card">
+        <h3>{item.title}</h3>
+        <p class="muted" style="margin-bottom: 0;">{item.detail}</p>
+      </div>
+    ))}
+  </section>
+
+  <section id="notes">
+    <h2>近期筆記</h2>
+    {notes.slice(0, 5).map((note) => (
+      <div class="card">
+        <div class="faint" style="margin-bottom: 4px;">
+          {note.data.pubDate.toISOString().slice(0, 10)}
+        </div>
+        <h3>
+          <a href={`/notes/${note.id}`}>{note.data.title}</a>
+        </h3>
+        <p class="muted" style="margin-bottom: 0; font-size: 0.94rem;">{note.data.description}</p>
+      </div>
+    ))}
+  </section>
+
+  <section id="contact">
+    <h2>聯絡我</h2>
+    <div class="card">
+      <p>
+        來信無需客套，直接告訴我你在做什麼、對哪個方向有共鳴即可。
+      </p>
+      <ul class="clean-list" style="margin-bottom: 0;">
+        <li>
+          <strong>Email</strong>：<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+        <li>
+          <strong>X / Twitter</strong>：<a href={SITE.xUrl} rel="noopener noreferrer" target="_blank">{SITE.xHandle}</a>
+        </li>
+        <li>
+          <strong>AI 閱讀入口</strong>：<a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

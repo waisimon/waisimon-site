@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/profile';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title={`Notes — ${SITE.handle}`}
+  description="Engineering, architecture, and indie building notes by Waisimon."
+>
+  <p class="faint" style="margin-bottom: 8px;">Field Notes · RSS available at /rss.xml</p>
+  <h1>Notes</h1>
+  <p class="muted" style="margin-bottom: 28px;">
+    以固定節奏記錄真實的系統架構取捨、AI 工程實戰與獨立建造心得——寫給自己覆盤，也寫給同頻的建造者與他們的 AI。
+  </p>
+
+  {notes.map((note) => (
+    <article class="card">
+      <div class="faint" style="margin-bottom: 4px;">
+        {note.data.pubDate.toISOString().slice(0, 10)}
+      </div>
+      <h3>
+        <a href={`/notes/${note.id}`}>{note.data.title}</a>
+      </h3>
+      <p class="muted" style="margin-bottom: 10px;">{note.data.description}</p>
+      {note.data.tags.length > 0 && (
+        <div class="stack-list">
+          {note.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+      )}
+    </article>
+  ))}
+</BaseLayout>

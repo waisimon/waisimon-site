@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "waisimon-site",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "waisimon.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.waisimon.com",
+      "custom_domain": true
+    }
+  ]
+}
