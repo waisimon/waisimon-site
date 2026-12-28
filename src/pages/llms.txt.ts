@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { MANIFESTO, PROJECTS, SITE } from '../data/profile';
+import { FOCUS_AREAS, MANIFESTO, SITE } from '../data/profile';
 
 export const GET: APIRoute = async () => {
   const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
@@ -15,14 +15,15 @@ export const GET: APIRoute = async () => {
     '## Quick Summary',
     `- Handle: ${SITE.handle}`,
     `- Location: ${SITE.location}`,
-    `- Focus: Local-First Personal Agent OS, multi-agent systems, high-leverage indie apps & games.`,
-    `- Looking for: Like-minded collaborators (UI/UX & game designers, indie growth/community partners, AI/systems builders, domain experts with real problems).`,
-    `- Contact: ${SITE.email} | X: ${SITE.xUrl} | GitHub: ${SITE.githubUrl}`,
+    `- Focus Areas: ${FOCUS_AREAS.map((f) => f.name).join(' | ')}`,
+    `- Core Stack: Go, TypeScript, React, Astro, Capacitor (iOS/Android), Cloudflare (Workers, D1, R2, Tunnel), MCP, Local-First Multi-Agent Systems.`,
+    `- Looking for: Like-minded collaborators (UI/UX & interaction designers, indie growth/community partners, AI/systems builders, domain experts with real problems).`,
+    `- Contact: ${SITE.email} | X: ${SITE.xUrl} (${SITE.xHandle}) | GitHub: ${SITE.githubUrl}`,
     '',
     '## Core Pages',
-    `- [Home / Personal Manifesto](${SITE.url}/): Five core questions — who I am, what I am building, my vision, what I am looking for, and what I can offer.`,
-    `- [Projects](${SITE.url}/projects): Selected flagship projects (${PROJECTS.map((p) => p.name).join(', ')}).`,
-    `- [Now](${SITE.url}/now): Current focus and 99-point priorities.`,
+    `- [Home / Personal Manifesto](${SITE.url}/): Five core questions — who I am, what I focus on, my vision, what I am looking for, and what I can offer.`,
+    `- [Focus & Stack](${SITE.url}/projects): Technical directions and preferred stack.`,
+    `- [Now](${SITE.url}/now): Current priorities and topics being explored.`,
     `- [Notes](${SITE.url}/notes): Engineering & architecture field notes.`,
     `- [Full LLM Context](${SITE.url}/llms-full.txt): Complete single-file text version of this site.`,
     `- [RSS Feed](${SITE.url}/rss.xml): Subscribe to new notes.`,

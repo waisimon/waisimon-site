@@ -1,31 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PROJECTS, SITE } from '../data/profile';
+import { FOCUS_AREAS, SITE } from '../data/profile';
 ---
 
 <BaseLayout
-  title={`Projects — ${SITE.handle}`}
-  description="Selected flagship projects by Waisimon: Local-First Personal Agent OS, Indie Game & App Factory, and AI-readable personal site."
+  title={`Focus & Stack — ${SITE.handle}`}
+  description="Core technical directions and stack explored by Waisimon: Local-First Multi-Agent Systems, Edge-First Web & Mobile Engineering, and AI-Readable Independent Web."
 >
-  <p class="faint" style="margin-bottom: 8px;">Selected Work</p>
-  <h1>Projects</h1>
+  <p class="faint" style="margin-bottom: 8px;">Directions & Tech Stack</p>
+  <h1>Focus & Stack</h1>
   <p class="muted" style="margin-bottom: 28px;">
-    與其羅列幾十個半成品，這裡只保留目前真正投入精力、持續打磨的代表作方向。
+    不羅列零散的具體專案清單，這裡聚焦我長期投入的技術方向、架構偏好與常用工具棧。
   </p>
 
-  {PROJECTS.map((project) => (
+  {FOCUS_AREAS.map((area) => (
     <article class="card" style="margin-bottom: 18px;">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;">
-        <h3 style="margin: 0; font-size: 1.15rem;">{project.name}</h3>
-        <span class="tag tag-accent">{project.status}</span>
+        <h3 style="margin: 0; font-size: 1.15rem;">{area.name}</h3>
+        <span class="tag tag-accent">{area.status}</span>
       </div>
-      <p style="font-weight: 500; margin-bottom: 10px;">{project.tagline}</p>
-      <p class="muted">{project.summary}</p>
+      <p style="font-weight: 500; margin-bottom: 10px;">{area.tagline}</p>
+      <p class="muted">{area.summary}</p>
       <ul class="clean-list" style="margin-bottom: 12px;">
-        {project.highlights.map((h) => <li>{h}</li>)}
+        {area.highlights.map((h) => <li>{h}</li>)}
       </ul>
       <div class="stack-list">
-        {project.stack.map((tech) => <span class="tag">{tech}</span>)}
+        {area.stack.map((tech) => <span class="tag">{tech}</span>)}
       </div>
     </article>
   ))}

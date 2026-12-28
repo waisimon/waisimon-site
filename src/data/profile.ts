@@ -1,4 +1,4 @@
-export interface ProjectItem {
+export interface FocusArea {
   name: string;
   tagline: string;
   status: string;
@@ -13,47 +13,47 @@ export const SITE = {
   domain: 'waisimon.com',
   url: 'https://waisimon.com',
   email: 'hi@waisimon.com',
-  xHandle: '@waisimon',
-  xUrl: 'https://x.com/waisimon',
+  xHandle: '@simonwai168',
+  xUrl: 'https://x.com/simonwai168',
   githubUrl: 'https://github.com/waisimon',
   location: 'Hong Kong',
   updatedAt: '2026-12-28',
   title: 'Waisimon — Local-First Builder & AI Systems Architect',
   description:
-    'Independent builder & full-stack / AI systems architect. Building a Local-First Personal Agent OS and high-leverage indie software. Open to like-minded collaborators.',
+    'Independent builder & full-stack / AI systems architect based in Hong Kong. Focused on Local-First Agent systems, edge-first apps, and high-leverage indie engineering. Open to like-minded collaborators.',
 };
 
 export const MANIFESTO = {
   heroLead:
-    '獨立建造者、全棧與 AI 系統架構師。正在打造 Local-First 的個人 Agent OS 與高槓桿獨立產品，相信用 AI 拉高個人創造上限，而非量產平庸內容。',
+    '獨立建造者、全棧與 AI 系統架構師。專注於 Local-First Agent 系統、邊緣雲端應用與跨平台獨立軟件，相信用 AI 拉高個人創造上限，而非量產平庸內容。',
   heroEn:
-    'Independent builder & AI systems architect based in Hong Kong. Building a Local-First Personal Agent OS and high-leverage indie software — looking for like-minded collaborators.',
+    'Independent builder & AI systems architect based in Hong Kong. Focused on Local-First Agent architecture, edge-first apps, and high-leverage indie engineering — open to like-minded collaborators.',
   whoIAm: [
     '我是 Simon（waisimon），長期深耕全棧軟件工程、移動端與邊緣雲端架構，現居香港。',
     '我是一個相信「自己出試卷」的 Builder：比起停留在概念討論，我更習慣把想法親手做成能 24/7 穩定運行的系統——從底層 Go 服務、Web / Mobile 跨平台介面，到 Cloudflare 邊緣基礎設施與本地 AI 模型編排。我偏好 Local-First、極簡可控、零雲端鎖定的工程哲學。',
   ],
   whatImBuilding: [
     {
-      title: 'Local-First Personal Agent OS',
-      desc: '一套單一 Go Binary 驅動的個人 AI 作業系統（Web + Capacitor iOS/Android + 雙機協作），統一編排多個 Coding Agents、長駐任務、持久記憶、自動化 Routine 與可插拔 Sidecar 插件，把重複交差的工作交給 AI，把精力留給 99 分的長期創造。',
+      title: 'Local-First AI Agent 系統架構',
+      desc: '以 Go、TypeScript / React、Capacitor 與 MCP 打造本地優先的 Multi-Agent 編排層，整合持久記憶、自動化 Routine、安全邊界與多裝置協作，把重複交差的工作交給 AI，把精力留給 99 分的長期創造。',
     },
     {
-      title: '獨立產品與遊戲實驗（CHW 天工）',
-      desc: '探索極小團隊如何借助 AI 工程化流水線（CI/CD、自動化測試與邊緣部署），穩定打磨有溫度的獨立遊戲與實用個人 App（Cloudflare Workers / D1 / R2 + Capacitor）。',
+      title: '邊緣優先（Edge-First）與跨平台獨立應用',
+      desc: '結合 Cloudflare（Workers / D1 / R2 / Tunnel）、React / TypeScript 與 Capacitor 移動端，探索極小團隊如何透過自動化 CI/CD 與輕量架構，低成本、穩定地打造實用工具與互動產品。',
     },
     {
       title: '公開工程筆記（/notes）',
-      desc: '以「刷牙化」節奏記錄真實架構取捨：Multi-Agent 系統減法、本地硬件與邊緣雲端混搭、以及個人獨立軟件的長期維護心得。',
+      desc: '以「刷牙化」節奏記錄真實架構取捨：Multi-Agent 系統減法、本地硬件與邊緣雲端混搭、以及獨立軟件工程的長期維護心得。',
     },
   ],
   vision: [
     '未來 3–10 年，個人與極小團隊的軟件生產力會被 AI 徹底重寫。我不追逐短期風口，而是專注於兩個長期命題：',
-    '1. 個人主權的 AI 基礎設施：讓每個建造者都擁有可控、私密、能長期累積記憶與技能的個人 Agent OS，而不是把所有工作流鎖死在單一 SaaS 裡。',
-    '2. 極致小團隊的 99 分作品：用系統工程與 AI 把重複勞動壓到最低，把人類的審美、判斷力與耐心集中到少數值得做很多年的產品上。',
+    '1. 個人主權的 AI 基礎設施：讓每個建造者都擁有可控、私密、能長期累積記憶與技能的本地優先系統，而不是把所有工作流鎖死在單一 SaaS 裡。',
+    '2. 極致小團隊的 99 分作品：用系統工程與 AI 把重複勞動壓到最低，把人類的審美、判斷力與耐心集中到少數值得做很多年的方向上。',
   ],
   buying: [
     {
-      role: '產品品味與設計夥伴（UI/UX、視覺、遊戲美術）',
+      role: '產品品味與設計夥伴（UI/UX、視覺、互動設計）',
       detail: '能把硬核系統轉化成讓人一用就愛上的介面、動效與體驗。',
     },
     {
@@ -62,7 +62,7 @@ export const MANIFESTO = {
     },
     {
       role: '同樣在造東西的 AI / 系統工程師與獨立開發者',
-      detail: '對 Local-First、Agent 架構、邊緣計算或獨立遊戲有實戰經驗，歡迎交換踩坑筆記、互相審視架構，甚至聯手做專案。',
+      detail: '對 Local-First、Agent 架構、邊緣計算或跨平台應用有實戰經驗，歡迎交換踩坑筆記、互相審視架構，甚至聯手探索新方向。',
     },
     {
       role: '垂直領域的深度問題提出者',
@@ -72,7 +72,7 @@ export const MANIFESTO = {
   selling: [
     {
       title: '從 0 到 1 的全棧與 AI 系統落地',
-      detail: 'Go、TypeScript / React、Capacitor 跨平台移動端、Cloudflare（Workers / D1 / R2 / Tunnel）與 Multi-Agent 自動化架構，能把模糊想法快速變成可上線、可維護的真實產品。',
+      detail: 'Go、TypeScript / React、Capacitor 跨平台移動端、Cloudflare（Workers / D1 / R2 / Tunnel）與 Multi-Agent 自動化架構，能把模糊想法快速變成可上線、可維護的真實系統。',
     },
     {
       title: '高槓桿工程化與自動化基建',
@@ -80,47 +80,47 @@ export const MANIFESTO = {
     },
     {
       title: '坦誠的架構與產品深度對談',
-      detail: '如果你也在做有趣的獨立產品或 AI 系統，我很樂意就技術取捨、系統減法或合作方向直接交流。',
+      detail: '如果你也在探索有趣的獨立方向或 AI 系統，我很樂意就技術取捨、系統減法或合作機會直接交流。',
     },
   ],
 };
 
-export const PROJECTS: ProjectItem[] = [
+export const FOCUS_AREAS: FocusArea[] = [
   {
-    name: 'Local-First Personal Agent OS',
-    tagline: '單一 Go Binary 驅動的個人 AI 作業系統與 Multi-Agent 編排層',
-    status: 'Active Flagship',
+    name: 'Local-First Multi-Agent Systems',
+    tagline: '本地優先的個人 AI 系統編排、持久記憶與安全邊界',
+    status: 'Core Focus',
     summary:
-      '將多個 Coding Agents、持久記憶、排程 Routine、安全 Vault 與可插拔 Sidecar 統一在一個零雲端鎖定的本地網關內，支援 24/7 主節點與筆電助理節點協作，以及 iOS / Android 原生殼。',
-    stack: ['Go', 'React / TypeScript', 'Capacitor', 'MCP', 'Tailscale', 'Cloudflare D1 / R2'],
+      '探索如何以單一輕量網關統一編排多個 Coding Agents、長駐任務、記憶層與可插拔工具，實現零雲端鎖定、多節點協作與可驗證的自動化工作流。',
+    stack: ['Go', 'TypeScript / React', 'MCP', 'Tailscale', 'SQLite / D1'],
     highlights: [
-      '嚴格的 Kernel vs. Capabilities 架構邊界與自動化 Guardrails',
-      '統一 Sidecar 生命週期與宣告式外部插件註冊',
-      'Skill Telemetry 與自動 GC 機制，防止 Prompt 與工具膨脹',
+      '清晰的 Kernel vs. Capabilities 架構分層與自動化 Guardrails',
+      '統一插件／Sidecar 生命週期與最小權限安全設計',
+      '可觀測性、技能淘汰機制（GC）與低成本回歸測試',
     ],
   },
   {
-    name: 'CHW 天工 — Indie Game & App Factory',
-    tagline: '極小團隊的 AI 工程化獨立遊戲與移動應用實戰線',
-    status: 'Building',
+    name: 'Edge-First Web & Mobile Engineering',
+    tagline: '極小團隊的跨平台移動應用、互動產品與邊緣後端架構',
+    status: 'Active',
     summary:
-      '探索一人與極小團隊如何透過自動化構建、測試與分發流水線，持續打磨桌面卡牌肉鴿等獨立遊戲與日常實用移動端工具。',
-    stack: ['TypeScript', 'HTML5 Canvas / WebGL', 'Capacitor Android / iOS', 'GitHub Actions', 'Cloudflare Workers'],
+      '以 Cloudflare 邊緣基礎設施配合跨平台移動端方案，建立從原型設計、自動化測試到持續分發的低運維工程流水線。',
+    stack: ['TypeScript', 'React', 'Astro', 'Capacitor (iOS / Android)', 'Cloudflare Workers / D1 / R2', 'GitHub Actions'],
     highlights: [
-      '從原型設計到簽名打包與 OTA 分發的端到端自動化流水線',
-      '輕量級邊緣後端與極低運維成本設計',
+      '零伺服器運維成本的全球邊緣部署與資料儲存架構',
+      '端到端自動化構建、簽名與發版流水線',
     ],
   },
   {
-    name: 'waisimon.com（本網站）',
-    tagline: '為人類與 AI Agent 同時設計的極簡獨立站模板',
+    name: 'AI-Readable Independent Web',
+    tagline: '同時為人類與 AI Agent 設計的極簡長文本站點與輸出流',
     status: 'Open Source',
     summary:
-      '零 JS 負擔的純靜態 Astro 站點，內建構建時自動產生的 /llms.txt、/llms-full.txt 與 RSS，作為個人長期公開檔案與筆記主場。',
-    stack: ['Astro', 'TypeScript', 'Cloudflare Pages', 'llms.txt'],
+      '以純靜態 Astro 配合構建時自動產生的 /llms.txt、/llms-full.txt 與 RSS，將日常工程覆盤沉澱為長期可被搜尋與理解的公開知識資產。',
+    stack: ['Astro', 'TypeScript', 'Cloudflare Workers Assets', 'llms.txt'],
     highlights: [
-      '單一資料源同步輸出語義 HTML 與 LLM-readable 純文本',
-      '支援 Git + AI 工作流定期發布脫敏實戰筆記',
+      '單一資料源同步輸出語義 HTML 與 UTF-8 純文本 AI 索引',
+      'Git 驅動的輕量內容發布節奏',
     ],
   },
 ];
@@ -128,14 +128,14 @@ export const PROJECTS: ProjectItem[] = [
 export const NOW_DATA = {
   period: '2026 年 12 月',
   focus: [
-    '收斂戰線：把精力從零散工具收攏到 1–2 個值得打磨到 99 分的旗艦主線。',
-    '建立對外公開節奏：透過 waisimon.com/notes 與 X (@waisimon) 持續輸出真實的系統架構與獨立開發覆盤。',
-    '深化 Local-First Agent OS 的可靠性與架構減法（Kernel 純度、自動化驗證與雙機協作）。',
+    '收斂精力：把注意力聚焦在 1–2 個值得長期打磨到 99 分的核心方向。',
+    '建立對外公開節奏：透過 waisimon.com/notes 與 X (@simonwai168) 持續輸出真實的系統架構與獨立開發覆盤。',
+    '深化 Local-First Agent 架構的可靠性、安全邊界與系統減法。',
     '主動連結香港及華語圈／全球的同頻 Builder、設計師與產品合作者。',
   ],
   exploring: [
     'Multi-Agent 系統的長期記憶品質與評估基準（Eval & Regression Harness）',
     '本地 Apple Silicon 推論與邊緣雲端（Cloudflare Workers / D1 / R2）的混合架構',
-    '小團隊獨立遊戲與消費級工具產品的商業化閉環',
+    '極小團隊獨立軟件與互動產品的長期可持續模式',
   ],
 };

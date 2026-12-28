@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { MANIFESTO, NOW_DATA, PROJECTS, SITE } from '../data/profile';
+import { FOCUS_AREAS, MANIFESTO, NOW_DATA, SITE } from '../data/profile';
 
 export const GET: APIRoute = async () => {
   const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
@@ -11,14 +11,14 @@ export const GET: APIRoute = async () => {
     `# ${SITE.name} — Full Context`,
     `URL: ${SITE.url}`,
     `Updated: ${SITE.updatedAt}`,
-    `Contact: ${SITE.email} | ${SITE.xUrl} | ${SITE.githubUrl}`,
+    `Contact: ${SITE.email} | ${SITE.xUrl} (${SITE.xHandle}) | ${SITE.githubUrl}`,
     '',
     '---',
     '',
     '## 1. 我是誰 (Who I Am)',
     ...MANIFESTO.whoIAm,
     '',
-    '## 2. 我在做什麼 (What I Am Building)',
+    '## 2. 我在做什麼 (What I Focus On)',
     ...MANIFESTO.whatImBuilding.map((item) => `- **${item.title}**: ${item.desc}`),
     '',
     '## 3. 我的願景 (Vision)',
@@ -32,8 +32,8 @@ export const GET: APIRoute = async () => {
     '',
     '---',
     '',
-    '## Selected Projects',
-    ...PROJECTS.flatMap((p) => [
+    '## Focus Areas & Stack',
+    ...FOCUS_AREAS.flatMap((p) => [
       `### ${p.name} (${p.status})`,
       p.tagline,
       p.summary,
